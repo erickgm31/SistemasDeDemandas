@@ -199,3 +199,6 @@ README.html
 *.iml
 .idea
 .exercism
+.env
+application-local.yml
+application-prod.yml

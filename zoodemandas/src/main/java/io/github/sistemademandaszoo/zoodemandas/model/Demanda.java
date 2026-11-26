@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 public class Demanda {
 
     @Id
-    @Column(name = "idDemanda")
+    @Column(name = "id_demanda")
     private String id;
 
     // Resumo curto da demanda (ex: "Animal mancando no recinto 4")

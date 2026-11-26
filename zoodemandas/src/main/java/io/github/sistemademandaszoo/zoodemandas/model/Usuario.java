@@ -12,26 +12,26 @@ import jakarta.persistence.Table;
 public class Usuario {
 
     @Id
-    @Column(name = "idUsuario")
+    @Column(name = "id_usuario")
     private String id;
 
-    @Column(name = "emailUsuario")
+    @Column(name = "email_usuario")
     private String email;
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @Column(name = "senhaUsuario")
+    @Column(name = "senha_usuario")
     private String senha;
 
-    @Column(name = "nomeUsuario")
+    @Column(name = "nome_usuario")
     private String nome;
 
-    @Column(name = "idadeUsuario")
+    @Column(name = "idade_usuario")
     private int idade;
 
-    @Column(name = "cargoUsuario")
+    @Column(name = "cargo_usuario")
     private String cargo;
 
-    @Column(name = "telefoneUsuario")
+    @Column(name = "telefone_usuario")
     private String telefone;
 
     public String getSenha() {
