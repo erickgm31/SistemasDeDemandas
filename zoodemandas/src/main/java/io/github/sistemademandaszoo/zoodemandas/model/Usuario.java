@@ -13,7 +13,7 @@ public class Usuario {
 
     @Id
     @Column(name = "id_usuario")
-    private String id;
+    private String idUsuario;
 
     @Column(name = "email_usuario")
     private String email;
@@ -42,12 +42,12 @@ public class Usuario {
         this.senha = senha;
     }
 
-    public String getId(String Id) {
-        return id;
+    public String getIdUsuario() {
+        return idUsuario;
     }
 
     public void setId(String id) {
-        this.id = id;
+        this.idUsuario = id;
     }
 
     public String getEmail() {
@@ -93,7 +93,7 @@ public class Usuario {
     @Override
     public String toString() {
         return "Usuario{" +
-                "id='" + id + '\'' +
+                "id='" + idUsuario + '\'' +
                 ", Nome='" + getNome() + '\'' +
                 ", Cargo='" + getCargo() + '\'' +
                 ", Telefone='" + getTelefone() + '\'' +

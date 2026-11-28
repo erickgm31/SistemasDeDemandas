@@ -1,9 +1,7 @@
 package io.github.sistemademandaszoo.zoodemandas.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import io.github.sistemademandaszoo.zoodemandas.StatusDemanda;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "demanda")
@@ -24,7 +22,20 @@ public class Demanda {
     @Column(name = "descricao")
     private String descricao;
 
-    public String getId() {
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "solicitante_id")
+    private Usuario solicitante;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "recebedor_id")
+    private Usuario recebedor;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 30)
+    private StatusDemanda status = StatusDemanda.PENDENTE;
+
+
+    public String getIdDemanda() {
         return id;
     }
 
@@ -54,6 +65,30 @@ public class Demanda {
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+
+    public StatusDemanda getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusDemanda status) {
+        this.status = status;
+    }
+
+    public Usuario getSolicitante() {
+        return solicitante;
+    }
+
+    public void setSolicitante(Usuario solicitante) {
+        this.solicitante = solicitante;
+    }
+
+    public Usuario getRecebedor() {
+        return recebedor;
+    }
+
+    public void setRecebedor(Usuario recebedor) {
+        this.recebedor = recebedor;
     }
 
     @Override
