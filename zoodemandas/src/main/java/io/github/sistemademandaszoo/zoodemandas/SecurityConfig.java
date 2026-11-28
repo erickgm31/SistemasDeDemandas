@@ -55,22 +55,23 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers(
-                    "/",
-                    "/index.html",
-                    "/login.html",
-                    "/cadastro.html",
-                    "/estilo.css",
-                    "/api.js",
-                    "/favicon.ico",
-                    "/error"
-                ).permitAll()
+                    .requestMatchers(
+                            "/",
+                            "/index.html",
+                            "/login.html",
+                            "/cadastro.html",
+                            "/estilo.css",
+                            "/api.js",
+                            "/img/**",
+                            "/favicon.ico",
+                            "/error"
+                    ).permitAll()
 
-                .requestMatchers(
-                    "/usuario/cadastro",
-                    "/usuario/login",
-                    "/usuario/csrf"
-                ).permitAll()
+                    .requestMatchers(
+                            "/usuario/cadastro",
+                            "/usuario/login",
+                            "/usuario/csrf"
+                    ).permitAll()
 
                 .anyRequest().authenticated()
             )

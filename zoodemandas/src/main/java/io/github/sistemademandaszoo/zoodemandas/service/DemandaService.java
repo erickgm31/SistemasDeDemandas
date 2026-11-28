@@ -77,10 +77,10 @@ public class DemandaService {
         return new DemandaResumoDTO(
                 d.getIdDemanda(),
                 d.getCargoResponsavel(),
-                d.getTitulo(),
-                d.getDescricao(),
                 d.getSolicitante() != null ? d.getSolicitante().getNome() : null,
                 d.getRecebedor() != null ? d.getRecebedor().getNome() : null,
+                d.getTitulo(),
+                d.getDescricao(),
                 d.getStatus()
         );
     }

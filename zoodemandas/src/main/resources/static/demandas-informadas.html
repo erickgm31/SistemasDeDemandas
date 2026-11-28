@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demandas Informadas | Sistema de Demandas</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<section class="painel">
+  <img src="img/limpeza.png" alt="" width="200">
+  <div>
+    <h1>Demandas Informadas</h1>
+    <div id="lista" aria-live="polite"><p class="vazio">Carregando...</p></div>
+  </div>
+</section>
+<nav class="nav">
+  <a class="btn oliva" href="cadastro-demandas.html">Informar demanda</a>
+  <a class="btn oliva" href="minhas-demandas.html">Minhas Demandas</a>
+</nav>
+<script src="api.js"></script>
+<script>listarDemandas("enviadas");</script>
+</body>
+</html>

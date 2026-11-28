@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minhas Demandas | Sistema de Demandas</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<section class="painel">
+  <img src="img/doutor.png" alt="" width="200">
+  <div>
+    <h1>Minhas Demandas</h1>
+    <div id="lista" aria-live="polite"><p class="vazio">Carregando...</p></div>
+  </div>
+</section>
+<nav class="nav">
+  <a class="btn oliva" href="cadastro-demandas.html">Informar demanda</a>
+  <a class="btn oliva" href="demandas-informadas.html">Demandas Informadas</a>
+</nav>
+<script src="api.js"></script>
+<script>listarDemandas("recebidas");</script>
+</body>
+</html>

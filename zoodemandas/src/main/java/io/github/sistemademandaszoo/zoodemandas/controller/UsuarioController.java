@@ -162,4 +162,13 @@ public class UsuarioController {
 
         return ResponseEntity.ok("Login realizado com sucesso");
     }
+    @GetMapping("/me")
+    public ResponseEntity<?> me(org.springframework.security.core.Authentication auth) {
+        return usuarioRepositorio.findByEmail(auth.getName())
+                .<ResponseEntity<?>>map(u -> ResponseEntity.ok(java.util.Map.of(
+                        "idUsuario", u.getIdUsuario(),
+                        "nome", u.getNome(),
+                        "cargo", u.getCargo())))
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+    }
 }
