@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 @Service
@@ -39,6 +40,7 @@ public class DemandaService {
         Usuario recebedor = candidatos.get(
                 ThreadLocalRandom.current().nextInt(candidatos.size()));
 
+        demanda.setId(UUID.randomUUID().toString());
         demanda.setSolicitante(solicitante);
         demanda.setRecebedor(recebedor);
         demanda.setStatus(StatusDemanda.PENDENTE);
